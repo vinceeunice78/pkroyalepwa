@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>PK ROYALE — Official PWA</title>
+
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#00E5FF" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="PK ROYALE" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="top-bar">
+    <div class="brand-cluster">
+      <div class="dragon-emblem" title="PK Royale Dragon Mascot">🐉</div>
+      <div>
+        <h1 class="brand-title">PK ROYALE</h1>
+        <span class="brand-sub">DQUESTMAFA ECOSYSTEM</span>
+      </div>
+    </div>
+
+    <div class="wallet-pill">
+      <span class="coin-chip">🪙 <strong id="coin-balance">12,500</strong></span>
+      <span class="diamond-chip">💎 <strong id="diamond-balance">840</strong></span>
+    </div>
+  </header>
+
+  <section class="status-strip">
+    <div class="tier-badge tier-admin" id="active-tier-badge">👑 ADMIN / OWNER</div>
+    <div class="engine-status">⚙️ CoGen369 Deterministic Core: <strong>ONLINE</strong></div>
+  </section>
+
+  <main id="app-stage" class="app-stage"></main>
+
+  <nav class="bottom-nav" aria-label="Primary Modules">
+    <button class="nav-btn active" data-tab="hotseats">
+      <span class="nav-icon">🎙️</span>
+      <span class="nav-label">Hot Seats</span>
+    </button>
+    <button class="nav-btn" data-tab="pkbattles">
+      <span class="nav-icon">⚔️</span>
+      <span class="nav-label">PK Battle</span>
+    </button>
+    <button class="nav-btn" data-tab="pkarena">
+      <span class="nav-icon">🕹️</span>
+      <span class="nav-label">PK Arena</span>
+    </button>
+    <button class="nav-btn" data-tab="pktv">
+      <span class="nav-icon">📺</span>
+      <span class="nav-label">PKTV</span>
+    </button>
+    <button class="nav-btn" data-tab="pkbrowser">
+      <span class="nav-icon">🌐</span>
+      <span class="nav-label">pk web browser</span>
+    </button>
+  </nav>
+
+  <script src="./app.js"></script>
+</body>
+</html>
