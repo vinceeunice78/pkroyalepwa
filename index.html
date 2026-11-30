@@ -10,23 +10,180 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="PK⚡️ROYALE" />
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: linear-gradient(160deg, #ffffff 0%, #e0f9ff 50%, #fff2c2 100%);
+        overflow: hidden;
+      }
+
+      .launcher-card {
+        width: 100%;
+        max-width: 400px;
+        text-align: center;
+        padding: 38px 24px;
+        border-radius: 28px;
+        background: #ffffff;
+        border: 2px solid #ffd700;
+        animation: cardEntrance 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+          auraPulse 3s ease-in-out infinite;
+      }
+
+      .mascot-img {
+        width: 118px;
+        height: 118px;
+        border-radius: 24px;
+        object-fit: cover;
+        margin-bottom: 18px;
+        box-shadow: 0 10px 24px rgba(0, 229, 255, 0.3);
+        animation: mascotFloat 2.8s ease-in-out infinite;
+      }
+
+      .title {
+        margin: 0 0 26px;
+        font-size: 30px;
+        font-weight: 900;
+        letter-spacing: 0.5px;
+        color: #0b1220;
+      }
+
+      .launch-btn {
+        position: relative;
+        display: block;
+        width: 100%;
+        padding: 16px 22px;
+        border: none;
+        border-radius: 16px;
+        background: linear-gradient(135deg, #ffd700 0%, #00e5ff 100%);
+        color: #0b1220;
+        font-size: 18px;
+        font-weight: 800;
+        text-decoration: none;
+        cursor: pointer;
+        overflow: hidden;
+        box-shadow: 0 10px 24px rgba(0, 229, 255, 0.38);
+        transition: transform 0.15s ease;
+      }
+
+      .launch-btn:active {
+        transform: scale(0.96);
+      }
+
+      .launch-btn::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -75%;
+        width: 50%;
+        height: 100%;
+        background: linear-gradient(
+          120deg,
+          rgba(255, 255, 255, 0) 0%,
+          rgba(255, 255, 255, 0.65) 50%,
+          rgba(255, 255, 255, 0) 100%
+        );
+        animation: buttonShine 2.4s infinite;
+      }
+
+      @keyframes cardEntrance {
+        from {
+          opacity: 0;
+          transform: translateY(20px) scale(0.95);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      @keyframes mascotFloat {
+        0%, 100% {
+          transform: translateY(0px) scale(1);
+        }
+        50% {
+          transform: translateY(-8px) scale(1.03);
+        }
+      }
+
+      @keyframes auraPulse {
+        0%, 100% {
+          box-shadow: 0 18px 45px rgba(0, 229, 255, 0.22);
+        }
+        50% {
+          box-shadow: 0 22px 55px rgba(255, 215, 0, 0.35);
+        }
+      }
+
+      @keyframes buttonShine {
+        0% {
+          left: -75%;
+        }
+        60%, 100% {
+          left: 130%;
+        }
+      }
+    </style>
   </head>
-  <body style="margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: linear-gradient(160deg, #FFFFFF 0%, #E6FAFF 55%, #FFF4CC 100%);">
-    <div style="width: 100%; max-width: 400px; text-align: center; padding: 36px 24px; border-radius: 28px; background: #FFFFFF; box-shadow: 0 18px 45px rgba(0, 229, 255, 0.22); border: 2px solid #FFD700;">
+  <body>
+    <div class="launcher-card">
       <img
         src="./mascot_192x192.png"
         alt="PK⚡️ROYALE Dragon Mascot"
-        style="width: 112px; height: 112px; border-radius: 24px; object-fit: cover; margin-bottom: 18px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);"
+        class="mascot-img"
       />
-      <h1 style="margin: 0 0 24px; font-size: 30px; font-weight: 900; letter-spacing: 0.5px; color: #0B1220;">
-        PK⚡️ROYALE
-      </h1>
-      <a
-        href="https://pkroyale.dquestmafatalentagency.net"
-        style="display: block; width: 100%; padding: 16px 22px; box-sizing: border-box; border-radius: 16px; background: linear-gradient(135deg, #FFD700, #00E5FF); color: #0B1220; font-size: 18px; font-weight: 800; text-decoration: none; box-shadow: 0 10px 24px rgba(0, 229, 255, 0.35);"
-      >
+      <h1 class="title">PK⚡️ROYALE</h1>
+      <button id="launch-btn" class="launch-btn" type="button">
         Launch PK⚡️ROYALE
-      </a>
+      </button>
     </div>
+
+    <script>
+      function playLaunchChime() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          const ctx = new AudioCtx();
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+
+          notes.forEach((freq, index) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(freq, ctx.currentTime + index * 0.07);
+
+            gain.gain.setValueAtTime(0.18, ctx.currentTime + index * 0.07);
+            gain.gain.exponentialRampToValueAtTime(
+              0.001,
+              ctx.currentTime + index * 0.07 + 0.28
+            );
+
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(ctx.currentTime + index * 0.07);
+            osc.stop(ctx.currentTime + index * 0.07 + 0.3);
+          });
+        } catch (e) {
+          // Ignore audio errors if blocked by device settings
+        }
+      }
+
+      document.getElementById("launch-btn").addEventListener("click", function () {
+        this.textContent = "Launching...";
+        playLaunchChime();
+        setTimeout(() => {
+          window.location.href = "https://pkroyale.dquestmafatalentagency.net";
+        }, 420);
+      });
+    </script>
   </body>
 </html>
